@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Development</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            950: '#040914',
+                            900: '#071126',
+                            800: '#0c1d40',
+                        },
+                        gold: {
+                            100: '#fcf6e3',
+                            200: '#f5e3b0',
+                            300: '#ecc96e',
+                            400: '#dfaf37',
+                            500: '#c9931b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 45%, #0c1d40 0%, #071126 50%, #040914 100%);
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fcf6e3 0%, #ecc96e 35%, #dfaf37 70%, #f5e3b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(223, 175, 55, 0.7) 50%, transparent 100%);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                opacity: 0.9;
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(223, 175, 55, 0.45);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+                box-shadow: 0 0 0 10px rgba(223, 175, 55, 0);
+            }
+        }
+
+        .status-dot {
+            animation: gentlePulse 2.8s ease-in-out infinite;
+        }
+
+        #dust-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center font-sans px-6">
+
+    <!-- Subtle floating gold dust canvas -->
+    <canvas id="dust-canvas"></canvas>
+
+    <!-- Centered Minimal Content -->
+    <main class="relative z-10 text-center max-w-xl mx-auto animate-fade-up">
+        <!-- Subtle pulsing gold status dot -->
+        <div class="flex justify-center mb-8">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-300 status-dot"></span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-display font-medium text-3xl sm:text-5xl tracking-[0.12em] text-gold-gradient leading-tight">
+            Under Development
+        </h1>
+
+        <!-- Delicate thin gold divider -->
+        <div class="gold-divider w-32 sm:w-48 mx-auto my-7"></div>
+
+        <!-- Short, polite subtitle -->
+        <p class="text-slate-300/85 text-sm sm:text-base font-light tracking-wide leading-relaxed">
+            This site is currently being crafted.<br class="hidden sm:inline" />
+            We'll be live soon. Thank you for your patience.
+        </p>
+    </main>
+
+    <!-- Lightweight floating gold dust animation -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('dust-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            const count = window.innerWidth < 640 ? 22 : 40;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.6 + 0.4,
+                    vy: -(Math.random() * 0.25 + 0.08),
+                    vx: (Math.random() - 0.5) * 0.15,
+                    alpha: Math.random() * 0.45 + 0.12,
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -5) {
+                        p.y = height + 5;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -5) p.x = width + 5;
+                    if (p.x > width + 5) p.x = -5;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(236, 201, 110, ${p.alpha})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+
+            window.onload = function () {
+                resize();
+                createParticles();
+                draw();
+            };
+        })();
+    </script>
+</body>
+</html>
